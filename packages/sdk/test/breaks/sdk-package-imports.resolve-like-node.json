@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the build ignores conditions, a dependency's #name import takes the first target its package.json lists, so an app on workerd gets the file meant for Node."
+}

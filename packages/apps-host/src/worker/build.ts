@@ -1,4 +1,5 @@
 import { InMemoryFileSystem, createApp, installDependencies } from "@cloudflare/worker-bundler";
+import { packageImports } from "@executor-js/sdk/package-imports";
 import { takesBuiltInBuild, takesPreview } from "../contracts/page-route.ts";
 import type { BuiltInPage, PageVendorSet } from "./page-built-in.ts";
 import type { BuildOutcome } from "../contracts/host-api.ts";
@@ -900,6 +901,7 @@ export const buildApp = async (
       __dangerouslyUseEsBuildPluginsDoNotUseOrYouWillBeFired: [
         ownFileSize.plugin,
         appSource,
+        packageImports(fileSystem),
         externalsFor(shared),
       ],
     }).catch((error: unknown) => {

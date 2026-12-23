@@ -1,0 +1,11 @@
+diff --git a/packages/sdk/src/implementation/worker-package-imports.ts b/packages/sdk/src/implementation/worker-package-imports.ts
+--- a/packages/sdk/src/implementation/worker-package-imports.ts
++++ b/packages/sdk/src/implementation/worker-package-imports.ts
+@@ -27,7 +27,6 @@ const conditional = (
+       .map((option) => conditional(option, conditions))
+       .find((chosen) => typeof chosen === "string");
+   return Object.entries(record(target) ?? {})
+-    .filter(([condition]) => conditions.has(condition))
+     .map(([, option]) => conditional(option, conditions))
+     .find((chosen) => chosen !== undefined);
+ };

@@ -488,6 +488,13 @@ export const invariants = {
       "A tool returns the same result whether the idle Worker retired cleanly or killed its own RPC. Only workerd reports that internal error. The test runs the residency sweep against a real Worker Loader with a controlled clock and counts cold starts.",
     imports: ["../testing/retirement-workerd.ts"],
   },
+  "package-imports-resolve-like-node": {
+    file: "packages/sdk/test/package-imports.test.ts",
+    rule: "An app build resolves a #name import through the imports field of the importing file's own package.json, with the build's conditions, patterns and null targets as Node reads them, and names the package.json when nothing matches.",
+    whyNoSurface:
+      "A caller sees only that an app using such a package deploys. No published package has every form of the field, and tests do not reach the npm registry. The test builds one in workerd with worker-bundler and calls the Worker it built.",
+    imports: ["../testing/package-imports-workerd.ts"],
+  },
   "openapi-refusal-quotes-only-stated-message": {
     file: "packages/apps/test/openapi-refusals.test.ts",
     rule: "A 4xx answer no declared error matches carries at most the message and code the API stated in a JSON body of 64 KiB or less.",

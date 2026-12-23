@@ -12,6 +12,7 @@ import type { Plugin } from "esbuild";
 import { PublishedAppFramework, WorkerBundle } from "../contracts/worker-build.ts";
 import { appProtocol } from "./app-protocols.ts";
 import { browserBuild } from "./worker-browser-build.ts";
+import { packageImports } from "./worker-package-imports.ts";
 import { sourceImports } from "./worker-source-imports.ts";
 import { serverSourceMap, sourceLocation } from "./worker-source-map.ts";
 import { wasmBuild } from "./worker-wasm-build.ts";
@@ -177,6 +178,7 @@ export const compileWorkerApp = (
           __dangerouslyUseEsBuildPluginsDoNotUseOrYouWillBeFired: [
             quietCompiler,
             dependencies.plugin,
+            packageImports(filesystem),
             wasm.plugin,
             sourceMap.plugin,
             json.plugin,

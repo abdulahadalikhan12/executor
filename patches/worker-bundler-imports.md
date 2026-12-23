@@ -21,6 +21,12 @@ scripts and `style` for CSS imports. The `unsafe` option in `resolve.exports`
 keeps the resolver from adding `node` implicitly. The `default` export remains
 available on both targets.
 
+`#name` specifiers are resolved outside the patch, by `packageImports` in
+`packages/sdk/src/implementation/worker-package-imports.ts`. It reads the
+`imports` field of the importing file's own package.json with the same
+conditions and hands the target back to the resolvers above, so a target that
+names a dependency is installed when needed.
+
 The installer receives a narrow view of the root manifest for the selected
 package. The compiler and retained source receive the original manifest, so an
 app that imports its own package.json sees its original declarations. Framework
